@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
 import {
   IsInt,
   IsNotEmpty,
@@ -11,6 +12,9 @@ import {
 
 export class CreateProdutoDto {
   @ApiProperty({ example: 'Suco de Uva', minLength: 2 })
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim() : value,
+  )
   @IsString({ message: 'O nome deve ser um texto' })
   @IsNotEmpty({ message: 'O nome é obrigatório' })
   @MinLength(2, { message: 'O nome deve ter no mínimo 2 caracteres' })

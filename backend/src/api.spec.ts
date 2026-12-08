@@ -327,6 +327,13 @@ describe('API Produtos e Movimentacoes (Acceptance)', () => {
 
     await expect(
       validationPipe.transform(
+        { nome: '   ', preco: 5, quantidade: 1, categoriaId: 1 },
+        { type: 'body', metatype: CreateProdutoDto },
+      ),
+    ).rejects.toThrow(BadRequestException);
+
+    await expect(
+      validationPipe.transform(
         { nome: 'Qtd Negativa', preco: 5, quantidade: -1, categoriaId: 1 },
         { type: 'body', metatype: CreateProdutoDto },
       ),

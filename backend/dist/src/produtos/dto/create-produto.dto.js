@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateProdutoDto = void 0;
 const swagger_1 = require("@nestjs/swagger");
+const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 class CreateProdutoDto {
     nome;
@@ -21,6 +22,7 @@ class CreateProdutoDto {
 exports.CreateProdutoDto = CreateProdutoDto;
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 'Suco de Uva', minLength: 2 }),
+    (0, class_transformer_1.Transform)(({ value }) => typeof value === 'string' ? value.trim() : value),
     (0, class_validator_1.IsString)({ message: 'O nome deve ser um texto' }),
     (0, class_validator_1.IsNotEmpty)({ message: 'O nome é obrigatório' }),
     (0, class_validator_1.MinLength)(2, { message: 'O nome deve ter no mínimo 2 caracteres' }),
